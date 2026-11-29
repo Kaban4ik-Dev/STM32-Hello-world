@@ -1,0 +1,1 @@
+renode --disable-gui --console renode/hello.resc
