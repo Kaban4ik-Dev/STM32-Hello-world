@@ -20,7 +20,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
     -O0 -g3 -Wall -ffunction-sections -fdata-sections
 )
 
-# ВНИМАНИЕ: nosys.specs здесь НЕ дублируем — он уже в toolchain-файле
 target_link_options(${PROJECT_NAME} PRIVATE
     ${MCU_FLAGS}
     -T${CMAKE_SOURCE_DIR}/linker.ld

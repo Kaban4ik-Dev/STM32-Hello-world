@@ -1,32 +1,32 @@
-ENTRY(Reset_Handler)
+ENTRY(Reset_Handler) /* Точка входа при перезапуске микроконтроллера */
 
-MEMORY
+MEMORY /* Описание физической памяти */
 {
     FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 2048K
-    RAM   (rwx) : ORIGIN = 0x24000000, LENGTH = 512K   /* AXI SRAM */
+    RAM   (rwx) : ORIGIN = 0x24000000, LENGTH = 512K
 }
 
-_estack = ORIGIN(RAM) + LENGTH(RAM);
+_estack = ORIGIN(RAM) + LENGTH(RAM); /* Адрес вершины стека */
 
-SECTIONS
+SECTIONS /* Секции памяти */
 {
-    .isr_vector : {
-        KEEP(*(.isr_vector))
+    .isr_vector : {             /* Таблица векторов */
+        KEEP(*(.isr_vector))    /* Запрет компоновщику выбрасывать эту секции, даже если она пустая */
     } > FLASH
 
     .text : {
-        *(.text*)
-        *(.rodata*)
+        *(.text*)   /* Исполняемый код */
+        *(.rodata*) /* Данные только для чтения */
     } > FLASH
 
     .data : {
-        *(.data*)
-    } > RAM AT > FLASH
-    _sidata = LOADADDR(.data);
-    _sdata  = ADDR(.data);
-    _edata  = ADDR(.data) + SIZEOF(.data);
+        *(.data*)       /* Инициализированные переменные */
+    } > RAM AT > FLASH  /* Хранятся во FLASH, помещаются в RAM */
+    _sidata = LOADADDR(.data);              /* Откуда копировать (адрес в FLASH) */
+    _sdata  = ADDR(.data);                  /* Куда копировать (начало в RAM) */
+    _edata  = ADDR(.data) + SIZEOF(.data);  /* Конец в RAM */
 
-    .bss : {
+    .bss : {    /* Обнуление неинициализированных переменных */
         _sbss = .;
         *(.bss*)
         *(COMMON)

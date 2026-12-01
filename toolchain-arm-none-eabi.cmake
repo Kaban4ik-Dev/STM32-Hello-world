@@ -21,5 +21,4 @@ set(CMAKE_C_FLAGS_INIT          "${MCU_FLAGS_STR}")
 set(CMAKE_ASM_FLAGS_INIT        "${MCU_FLAGS_STR}")
 set(CMAKE_CXX_FLAGS_INIT        "${MCU_FLAGS_STR}")
 
-# nosys ТОЛЬКО здесь — чтобы try_compile линковался
 set(CMAKE_EXE_LINKER_FLAGS_INIT "${MCU_FLAGS_STR} --specs=nosys.specs")

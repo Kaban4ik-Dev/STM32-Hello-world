@@ -5,19 +5,19 @@ mach create "stm32h753"
 # Базовая платформа — stm32f7 (даёт CPU Cortex-M7 + NVIC + память)
 machine LoadPlatformDescription @platforms/cpus/stm32h753.repl
 
-# Дополняем нашей периферией из .repl
+# Установка периферии и системных параметров
 machine LoadPlatformDescription @renode/stm32h753.repl
 
-# Частота ядра — 480 МГц (функционально, не cycle-accurate)
+# Эмулируемая частота ядра — 480 МГц
 #sysbus.cpu Frequency 480000000
 
 # Вывод USART3 в консоль Renode
 showAnalyzer usart3
 
-# Загружаем прошивку
+# Загрузка прошивки
 sysbus LoadELF @build/stm32h753_hello
 
-# GDB-сервер для отладки из VS Code (можно закомментировать)
+# GDB-сервер для отладки из VS Code
 machine StartGdbServer 3333
 
 start
